@@ -2,7 +2,7 @@
 
 e2 SAT Editor is a satellite channel lists editor, for Enigma2, Neutrino, dreambox lists.
 
-Cross-platform (Windows, macOS, Linux, Unix-like BSD) and free.
+Cross-platform (Windows, macOS, Linux, Unix-like BSD), free software and open source.
 
 <img src="https://github.com/ctlcltd/e2-sat-editor/raw/main/res/e2-sat-editor.svg" width="192" height="192" alt="e2 SAT Editor (icon)" title="Icon">
 
@@ -29,14 +29,11 @@ And it supports Neutrino, Zapit xml (api v1, v2, v3, v4).
 
 ## Screenshot
 
-*Sample of the software running with light color appearance on Windows*
-[![e2 SAT Editor (screenshot sample on Windows)](https://github.com/ctlcltd/e2-sat-editor/raw/main/res/screenshot-wlw.webp "Sample of the software running with a light color appearance on Windows")](https://github.com/ctlcltd/e2-sat-editor/blob/main/res/screenshot-wlw.webp)
+*Sample of the software running with dark color appearance*
+[![e2 SAT Editor (screenshot sample dark color appearance on Windows)](https://github.com/ctlcltd/e2-sat-editor/raw/main/res/screenshot-wdw.webp "Sample of the software running with a dark color appearance")](https://github.com/ctlcltd/e2-sat-editor/blob/main/res/screenshot-wdw.webp)
 
-*Sample of the software running with dark color appearance on macOS*
-[![e2 SAT Editor (screenshot sample on macOS)](https://github.com/ctlcltd/e2-sat-editor/raw/main/res/screenshot-mdm.webp "Sample of the software running with a dark color appearance on macOS")](https://github.com/ctlcltd/e2-sat-editor/blob/main/res/screenshot-mdm.webp)
-
-*Sample of the software running with light color appearance, Qt qfusionstyle*
-[![e2 SAT Editor (screenshot sample, Qt qfusionstyle](https://github.com/ctlcltd/e2-sat-editor/raw/main/res/screenshot-flf.webp "Sample of the software running with a light color appearance, Qt qfusionstyle")](https://github.com/ctlcltd/e2-sat-editor/blob/main/res/screenshot-flf.webp)
+*Sample of the software running with light color appearance*
+[![e2 SAT Editor (screenshot sample light color appearance on macOS)](https://github.com/ctlcltd/e2-sat-editor/raw/main/res/screenshot-mlm.webp "Sample of the software running with a light color appearance")](https://github.com/ctlcltd/e2-sat-editor/blob/main/res/screenshot-mlm.webp)
 
 
 ## Contributing
@@ -45,10 +42,10 @@ To contribute, you can open [Issues](https://github.com/ctlcltd/e2-sat-editor/is
 
 For suggestions of any kind, open a [Feature request](https://github.com/ctlcltd/e2-sat-editor/issues/new?template=feature_request.yml).
 
-* [BUGS.md](https://github.com/ctlcltd/e2-sat-editor/blob/main/BUGS.md)
-* [ROADMAP.md](https://github.com/ctlcltd/e2-sat-editor/blob/main/ROADMAP.md)
-* [CONTRIBUTING.md](https://github.com/ctlcltd/e2-sat-editor/blob/main/CONTRIBUTING.md)
-* [CODE_OF_CONDUCT.md](https://github.com/ctlcltd/e2-sat-editor/blob/main/CODE_OF_CONDUCT.md)
+* [BUGS](https://github.com/ctlcltd/e2-sat-editor/blob/main/BUGS.md)
+* [Roadmap](https://github.com/ctlcltd/e2-sat-editor/blob/main/ROADMAP.md)
+* [Contribution guidelines](https://github.com/ctlcltd/e2-sat-editor/blob/main/CONTRIBUTING.md)
+* [Code of Conduct](https://github.com/ctlcltd/e2-sat-editor/blob/main/CODE_OF_CONDUCT.md)
 
 
 ## Development
@@ -90,9 +87,9 @@ Contribute to translations on the website: https://e2sateditor.com/translate/
 
 ## License
 
-Source code is licensed under the terms of the [MIT License](https://github.com/ctlcltd/e2-sat-editor/blob/main/LICENSE-MIT)
+Copyright 2022-2026 (C) e2 SAT Editor Team [Leonardo Laureti]
 
-Source code is also licensed under the terms of the [GNU GPLv3 License](https://github.com/ctlcltd/e2-sat-editor/blob/main/LICENSE-GPL-3.0-or-later)
+Source code is dual-licensed under the terms of the [MIT License](https://github.com/ctlcltd/e2-sat-editor/blob/main/LICENSE-MIT) and the [GNU GPLv3 License](https://github.com/ctlcltd/e2-sat-editor/blob/main/LICENSE-GPL-3.0-or-later).
 
-The software will be distribuited under the terms of the GNU GPLv3 License.
+The software is distribuited under the terms of the [GNU GPLv3 License](https://github.com/ctlcltd/e2-sat-editor/blob/main/LICENSE-GPL-3.0-or-later).
 
