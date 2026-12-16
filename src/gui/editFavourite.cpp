@@ -430,6 +430,20 @@ void editFavourite::referenceLayout()
 	dtb22->addWidget(dtf2ts);
 	dtb22->addWidget(new QLabel("[TSID]"));
 
+	QLineEdit* dtf2on = new QLineEdit;
+	dtf2on->setProperty("field", "onid");
+	fields.emplace_back(dtf2on);
+	dtf2on->setMaximumWidth(60);
+	dtf2on->setValidator(new QIntValidator(0, 99999999));
+	platform::osLineEdit(dtf2on);
+	QVBoxLayout* dtf1v3 = new QVBoxLayout;
+	dtf1v3->setSpacing(5);
+	dtf1v3->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l3 = new QLabel(tr("ONID"));
+	dtf1v3->addWidget(dtf1l3);
+	dtf1v3->addWidget(dtf2on);
+	dth1->addLayout(dtf1v3);
+
 	QLineEdit* dtf2ns = new QLineEdit;
 	dtf2ns->setProperty("field", "dvbns");
 	fields.emplace_back(dtf2ns);
@@ -437,26 +451,12 @@ void editFavourite::referenceLayout()
 	dtf2ns->setInputMask(">HHHHHHHH");
 	dtf2ns->setMaxLength(9);
 	platform::osLineEdit(dtf2ns);
-	QVBoxLayout* dtf1v3 = new QVBoxLayout;
-	dtf1v3->setSpacing(5);
-	dtf1v3->setAlignment(Qt::AlignTop);
-	QLabel* dtf1l3 = new QLabel(tr("DVBNS"));
-	dtf1v3->addWidget(dtf1l3);
-	dtf1v3->addWidget(dtf2ns);
-	dth1->addLayout(dtf1v3);
-
-	QLineEdit* dtf2on = new QLineEdit;
-	dtf2on->setProperty("field", "onid");
-	fields.emplace_back(dtf2on);
-	dtf2on->setMaximumWidth(60);
-	dtf2on->setValidator(new QIntValidator(0, 99999999));
-	platform::osLineEdit(dtf2on);
 	QVBoxLayout* dtf1v4 = new QVBoxLayout;
 	dtf1v4->setSpacing(5);
 	dtf1v4->setAlignment(Qt::AlignTop);
-	QLabel* dtf1l4 = new QLabel(tr("ONID"));
+	QLabel* dtf1l4 = new QLabel(tr("DVBNS"));
 	dtf1v4->addWidget(dtf1l4);
-	dtf1v4->addWidget(dtf2on);
+	dtf1v4->addWidget(dtf2ns);
 	dth1->addLayout(dtf1v4);
 
 	QHBoxLayout* dth2 = new QHBoxLayout;

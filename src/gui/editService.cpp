@@ -96,6 +96,7 @@ void editService::layout(QWidget* cwid)
 	QWidget* dtchn = new QWidget;
 	QWidget* dttxp = new QWidget;
 	this->dtpage = new QGridLayout;
+	dtpage->setAlignment(Qt::AlignTop);
 
 	serviceLayout();
 	transponderLayout();
@@ -141,6 +142,7 @@ void editService::serviceLayout()
 	QHBoxLayout* dtb10 = new QHBoxLayout(dtw10);
 	dtb10->setContentsMargins(0, 0, 0, 0);
 	dtf0->addRow(tr("Service type"), dtw10);
+	dtw10->setContentsMargins(0, 0, 0, 2);
 
 	QLineEdit* dtf0st = new QLineEdit;
 	dtf0st->setProperty("field", "stype");
@@ -313,6 +315,7 @@ void editService::paramsLayout()
 	QGroupBox* dtl2 = new QGroupBox(tr("Parameters", "dialog"));
 	dtl2->setMinimumWidth(250);
 	QVBoxLayout* dtb20 = new QVBoxLayout;
+	dtb20->setAlignment(Qt::AlignCenter);
 
 	QToolBox* dtt2 = new QToolBox;
 	dtt2->setFixedWidth(240);

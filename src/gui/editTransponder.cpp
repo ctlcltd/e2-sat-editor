@@ -132,7 +132,7 @@ void editTransponder::layout(QWidget* cwid)
 	QHBoxLayout* dtb10 = new QHBoxLayout(dtw10);
 	dtb10->setContentsMargins(0, 0, 0, 0);
 	dtf0->addRow(tr("DVBNS"), dtw10);
-	dtf0->addItem(new QSpacerItem(0, 0));
+	dtw10->setContentsMargins(0, 0, 0, 2);
 
 	QLineEdit* dtf0ns = new QLineEdit;
 	dtf0ns->setProperty("field", "dvbns");
