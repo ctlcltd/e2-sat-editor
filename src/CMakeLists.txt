@@ -144,9 +144,9 @@ if(NOT WITHOUT_CLI)
 endif()
 
 if(DOWNLOAD_CURL_CABUNDLE)
-	file(DOWNLOAD https://curl.se/ca/cacert-2026-05-14.pem
+	file(DOWNLOAD https://curl.se/ca/cacert-2026-12-03.pem
 		"curl-cacert.pem"
-		EXPECTED_HASH SHA256=86a1f3366afac7c6f8ae9f3c779ac221129328c43f0ab2b8817eb2f362a5025c
+		EXPECTED_HASH SHA256=e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12
 	)
 
 	if(APPLE)

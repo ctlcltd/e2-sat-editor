@@ -720,6 +720,7 @@ void e2db_maker::make_userbouquet(string bname, e2db_file& file, int ver)
 			else
 				ss << uppercase << chref.anum << ':';
 			ss << dec;
+			//TODO TEST
 			ss << "0:0:0:0:0:0:0:";
 
 			if (! chref.value.empty())
@@ -1911,10 +1912,10 @@ void e2db_maker::make_parentallock_list(string filename, PARENTALLOCK ltype, e2d
 						ss << uppercase << chref.ref.tsid << ':';
 						ss << uppercase << chref.ref.onid << ':';
 						ss << uppercase << chref.ref.dvbns << ':';
-						ss << dec;
 						ss << chref.x7 << ':';
 						ss << chref.x8 << ':';
 						ss << chref.x9 << ':';
+						ss << dec;
 
 						if (! chref.url.empty())
 						{

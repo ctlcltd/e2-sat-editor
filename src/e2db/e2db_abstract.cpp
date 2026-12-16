@@ -414,7 +414,6 @@ string e2db_abstract::value_reference_id(channel_reference chref, service ch)
 		onid = ch.onid;
 		dvbns = ch.dvbns;
 	}
-
 	x7 = chref.x7;
 	x8 = chref.x8;
 	x9 = chref.x9;

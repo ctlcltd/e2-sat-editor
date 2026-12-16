@@ -982,6 +982,9 @@ void transpondersView::update()
 			sortByColumn(column);
 		}
 
+		updateFlags();
+		updateStatusBar();
+
 		this->state.tab_pending = false;
 	}
 }

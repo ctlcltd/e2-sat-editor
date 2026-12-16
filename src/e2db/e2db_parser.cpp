@@ -1287,8 +1287,6 @@ void e2db_parser::parse_channel_reference(string str, channel_reference& chref, 
 	chref.etype = etype;
 	chref.atype = atype;
 	chref.anum = anum;
-
-	//TODO
 	chref.x7 = x7;
 	chref.x8 = x8;
 	chref.x9 = x9;

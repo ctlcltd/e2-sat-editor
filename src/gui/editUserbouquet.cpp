@@ -132,7 +132,7 @@ void editUserbouquet::layout(QWidget* cwid)
 	dtf2->setRowWrapPolicy(QFormLayout::WrapAllRows);
 
 	QWidget* dtw20 = new QWidget;
-	dtw20->setMinimumHeight(50);
+	dtw20->setMinimumHeight(37);
 	QHBoxLayout* dtb20 = new QHBoxLayout(dtw20);
 	dtb20->setContentsMargins(0, 0, 0, 0);
 	dtf2->addRow(tr("Entry flag"), dtw20);

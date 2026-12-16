@@ -64,7 +64,7 @@ Information on contributions, to contribute and send Pull Request, please see [C
 
 **To Evaluate:**
 
-- [ ] DAB/DAB+ stream support, `dvbfrontend` (issues:#39) [e2db]
+- [x] DAB stream support, `dvbfrontend` (issues:#39) [e2db]
 - [ ] reference flags, better visual feedback (issues:#33) [gui]
 - [ ] neutrino feparams: frequency, symbol rate, `dvbfrontend` [e2db]
 - [ ] scale factor, dialog zorder, Qt QPA wayland, eg. `ubuntu` `kde-neon-6` [qt] [linux]

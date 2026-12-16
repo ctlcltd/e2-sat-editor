@@ -77,7 +77,7 @@ void editMarker::layout(QWidget* cwid)
 	dtf0->addItem(new QSpacerItem(0, 0));
 
 	QWidget* dtw11 = new QWidget;
-	dtw11->setMinimumHeight(50);
+	dtw11->setMinimumHeight(37);
 	QHBoxLayout* dtb11 = new QHBoxLayout(dtw11);
 	dtb11->setContentsMargins(0, 0, 0, 0);
 	dtf0->addRow(tr("Marker flag"), dtw11);

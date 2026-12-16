@@ -137,7 +137,7 @@ void editService::serviceLayout()
 	dtf0->addItem(new QSpacerItem(0, 0));
 
 	QWidget* dtw10 = new QWidget;
-	dtw10->setMinimumHeight(50);
+	dtw10->setMinimumHeight(37);
 	QHBoxLayout* dtb10 = new QHBoxLayout(dtw10);
 	dtb10->setContentsMargins(0, 0, 0, 0);
 	dtf0->addRow(tr("Service type"), dtw10);

@@ -117,9 +117,9 @@ deploy_script () {
 	printf "%s\n\n" "download deploy script."
 
 	src
-    curl -L https://github.com/e2se/deployqtmacx/archive/refs/heads/main.tar.gz -o main.tar.gz
-    tar -xf main.tar.gz
-    mv deployqtmacx-main/deployqtmacx.sh scripts/deployqtmacx.sh
+	curl -L https://github.com/e2se/deployqtmacx/archive/refs/heads/main.tar.gz -o main.tar.gz
+	tar -xf main.tar.gz
+	mv deployqtmacx-main/deployqtmacx.sh scripts/deployqtmacx.sh
 }
 
 release () {

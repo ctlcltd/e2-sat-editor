@@ -332,9 +332,6 @@ void tunersetsView::layout()
 	this->action.tree_newtn->setWhatsThis(tr("New Position", "toolbar"));
 	this->action.tree_newtn->setToolTip(tr("New Position", "toolbar"));
 
-	this->action.tree_search->setDisabled(true);
-	this->action.tree_search->actions().first()->setDisabled(true);
-
 	this->action.list_newtr = toolBarAction(list_ats, tr("Transponder", "toolbar"), theme->dynamicIcon("add"), [=]() { this->addTransponder(); });
 	toolBarSpacer(list_ats);
 	this->action.list_search = toolBarButton(list_ats, tr("Find…", "toolbar"), theme->dynamicIcon("search"), [=]() { this->listSearchToggle(); });
@@ -344,6 +341,8 @@ void tunersetsView::layout()
 
 	this->action.list_newtr->setDisabled(true);
 	this->action.list_search->setDisabled(true);
+	this->action.list_search->actions().first()->setDisabled(true);
+	this->action.tree_search->setDisabled(true);
 	this->action.tree_search->actions().first()->setDisabled(true);
 
 	this->tree_evth = new TreeDragDropEventHandler;
@@ -1602,7 +1601,7 @@ void tunersetsView::updateFlags()
 	{
 		tabSetFlag(gui::TabTreeFind, false);
 		this->action.tree_search->setDisabled(true);
-		this->action.tree_search->actions().first()->setEnabled(true);
+		this->action.tree_search->actions().first()->setDisabled(true);
 	}
 
 	if (list->topLevelItemCount())
@@ -1617,7 +1616,7 @@ void tunersetsView::updateFlags()
 		tabSetFlag(gui::TabListSelectAll, false);
 		tabSetFlag(gui::TabListFind, false);
 		this->action.list_search->setDisabled(true);
-		this->action.list_search->actions().first()->setEnabled(true);
+		this->action.list_search->actions().first()->setDisabled(true);
 	}
 
 	tabSetFlag(gui::TabTreeFindNext, false);

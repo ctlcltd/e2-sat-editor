@@ -142,9 +142,9 @@ deploy_script () {
 	printf "%s\n\n" "download deploy script."
 
 	src
-    curl -L https://github.com/e2se/deployqtwin/archive/refs/heads/main.tar.gz -o main.tar.gz
-    tar -xf main.tar.gz
-    mv deployqtwin-main/deployqtwin.sh scripts/deployqtwin.sh
+	curl -L https://github.com/e2se/deployqtwin/archive/refs/heads/main.tar.gz -o main.tar.gz
+	tar -xf main.tar.gz
+	mv deployqtwin-main/deployqtwin.sh scripts/deployqtwin.sh
 }
 
 release () {

@@ -15,6 +15,7 @@
 #include <QtGlobal>
 #include <QTimer>
 #include <QHBoxLayout>
+#include <QVBoxLayout>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QLabel>
@@ -105,17 +106,24 @@ void editFavourite::referenceLayout()
 	debug("referenceLayout");
 
 	QGroupBox* dtl0 = new QGroupBox(tr("Reference", "dialog"));
-	QHBoxLayout* dth0 = new QHBoxLayout;
-	dth0->setSpacing(12);
-
 	QFormLayout* dtf0 = new QFormLayout;
-	dtf0->setRowWrapPolicy(QFormLayout::WrapAllRows);
+	dtf0->setSpacing(10);
+
+	QHBoxLayout* dth0 = new QHBoxLayout;
+	dth0->setSpacing(15);
 
 	QWidget* dtw10 = new QWidget;
-	dtw10->setMinimumHeight(50);
+	dtw10->setMinimumHeight(37);
 	QHBoxLayout* dtb10 = new QHBoxLayout(dtw10);
 	dtb10->setContentsMargins(0, 0, 0, 0);
-	dtf0->addRow(tr("Favourite type"), dtw10);
+	QVBoxLayout* dtf0v0 = new QVBoxLayout;
+	dtf0v0->setSpacing(0);
+	dtf0v0->setAlignment(Qt::AlignTop);
+	QLabel* dtf0l0 = new QLabel(tr("Favourite type"));
+	dtf0l0->setContentsMargins(0, 0, 0, 0);
+	dtf0v0->addWidget(dtf0l0);
+	dtf0v0->addWidget(dtw10);
+	dth0->addLayout(dtf0v0);
 
 	QLineEdit* dtf0ft = new QLineEdit;
 	dtf0ft->setProperty("field", "etype");
@@ -198,10 +206,16 @@ void editFavourite::referenceLayout()
 	dtb10->addWidget(dtf0fb);
 
 	QWidget* dtw11 = new QWidget;
-	dtw11->setMinimumHeight(50);
+	dtw11->setMinimumHeight(37);
 	QHBoxLayout* dtb11 = new QHBoxLayout(dtw11);
 	dtb11->setContentsMargins(0, 0, 0, 0);
-	dtf0->addRow(tr("Entry flag"), dtw11);
+	QVBoxLayout* dtf0v1 = new QVBoxLayout;
+	dtf0v1->setSpacing(0);
+	dtf0v1->setAlignment(Qt::AlignTop);
+	QLabel* dtf0l1 = new QLabel(tr("Entry flag"));
+	dtf0v1->addWidget(dtf0l1);
+	dtf0v1->addWidget(dtw11);
+	dth0->addLayout(dtf0v1);
 
 	QLineEdit* dtf0af = new QLineEdit;
 	dtf0af->setProperty("field", "atype");
@@ -283,14 +297,22 @@ void editFavourite::referenceLayout()
 	dtb11->addWidget(dtf0af);
 	dtb11->addWidget(dtf0ab);
 
-	QFormLayout* dtf1 = new QFormLayout;
-	dtf1->setRowWrapPolicy(QFormLayout::WrapAllRows);
+	dth0->addStretch(1);
 
-	QWidget* dtw12 = new QWidget;
-	dtw12->setMinimumHeight(50);
-	QHBoxLayout* dtb12 = new QHBoxLayout(dtw12);
-	dtb12->setContentsMargins(0, 0, 0, 0);
-	dtf1->addRow(tr("Service type"), dtw12);
+	QHBoxLayout* dth1 = new QHBoxLayout;
+	dth1->setSpacing(15);
+
+	QWidget* dtw20 = new QWidget;
+	dtw20->setMinimumHeight(37);
+	QHBoxLayout* dtb20 = new QHBoxLayout(dtw20);
+	dtb20->setContentsMargins(0, 0, 0, 0);
+	QVBoxLayout* dtf1v0 = new QVBoxLayout;
+	dtf1v0->setSpacing(0);
+	dtf1v0->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l0 = new QLabel(tr("Service type"));
+	dtf1v0->addWidget(dtf1l0);
+	dtf1v0->addWidget(dtw20);
+	dth1->addLayout(dtf1v0);
 
 	QLineEdit* dtf1st = new QLineEdit;
 	dtf1st->setProperty("field", "anum");
@@ -368,39 +390,45 @@ void editFavourite::referenceLayout()
 	});
 	dtf1st->setText(dtf1sc->currentData().toString());
 
-	dtb12->addWidget(dtf1sc);
-	dtb12->addWidget(dtf1st);
-	dtb12->addWidget(dtf1sb);
+	dtb20->addWidget(dtf1sc);
+	dtb20->addWidget(dtf1st);
+	dtb20->addWidget(dtf1sb);
 
-	QHBoxLayout* dtb20 = new QHBoxLayout;
-	dtb20->setSpacing(10);
-	dtf1->addRow(tr("Service ID"), dtb20);
+	QHBoxLayout* dtb21 = new QHBoxLayout;
+	dtb21->setSpacing(10);
+	QVBoxLayout* dtf1v1 = new QVBoxLayout;
+	dtf1v1->setSpacing(5);
+	dtf1v1->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l1 = new QLabel(tr("Service ID"));
+	dtf1v1->addWidget(dtf1l1);
+	dtf1v1->addLayout(dtb21);
+	dth1->addLayout(dtf1v1);
 	QLineEdit* dtf1sx = new QLineEdit;
 	dtf1sx->setProperty("field", "ssid");
 	fields.emplace_back(dtf1sx);
 	dtf1sx->setMaximumWidth(60);
 	dtf1sx->setValidator(new QIntValidator(0, 99999999));
 	platform::osLineEdit(dtf1sx);
-	dtb20->addWidget(dtf1sx);
-	dtb20->addWidget(new QLabel("[SID]"));
+	dtb21->addWidget(dtf1sx);
+	dtb21->addWidget(new QLabel("[SID]"));
 
-	QFormLayout* dtf2 = new QFormLayout;
-	dtf2->setRowWrapPolicy(QFormLayout::WrapAllRows);
-	dtf2->setVerticalSpacing(5);
-
-	QHBoxLayout* dtb21 = new QHBoxLayout;
-	dtb21->setSpacing(10);
-	dtf2->addRow(tr("Transport ID"), dtb21);
-	dtf2->addItem(new QSpacerItem(0, 0));
+	QHBoxLayout* dtb22 = new QHBoxLayout;
+	dtb22->setSpacing(10);
+	QVBoxLayout* dtf1v2 = new QVBoxLayout;
+	dtf1v2->setSpacing(5);
+	dtf1v2->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l2 = new QLabel(tr("Transport ID"));
+	dtf1v2->addWidget(dtf1l2);
+	dtf1v2->addLayout(dtb22);
+	dth1->addLayout(dtf1v2);
 	QLineEdit* dtf2ts = new QLineEdit;
 	dtf2ts->setProperty("field", "tsid");
 	fields.emplace_back(dtf2ts);
 	dtf2ts->setMaximumWidth(60);
 	dtf2ts->setValidator(new QIntValidator(0, 99999999));
 	platform::osLineEdit(dtf2ts);
-	dtb21->addWidget(dtf2ts);
-	dtb21->addWidget(new QLabel("[TSID]"));
-	dtf2->addItem(new QSpacerItem(0, 0));
+	dtb22->addWidget(dtf2ts);
+	dtb22->addWidget(new QLabel("[TSID]"));
 
 	QLineEdit* dtf2ns = new QLineEdit;
 	dtf2ns->setProperty("field", "dvbns");
@@ -409,8 +437,13 @@ void editFavourite::referenceLayout()
 	dtf2ns->setInputMask(">HHHHHHHH");
 	dtf2ns->setMaxLength(9);
 	platform::osLineEdit(dtf2ns);
-	dtf2->addRow(tr("DVBNS"), dtf2ns);
-	dtf2->addItem(new QSpacerItem(0, 0));
+	QVBoxLayout* dtf1v3 = new QVBoxLayout;
+	dtf1v3->setSpacing(5);
+	dtf1v3->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l3 = new QLabel(tr("DVBNS"));
+	dtf1v3->addWidget(dtf1l3);
+	dtf1v3->addWidget(dtf2ns);
+	dth1->addLayout(dtf1v3);
 
 	QLineEdit* dtf2on = new QLineEdit;
 	dtf2on->setProperty("field", "onid");
@@ -418,14 +451,81 @@ void editFavourite::referenceLayout()
 	dtf2on->setMaximumWidth(60);
 	dtf2on->setValidator(new QIntValidator(0, 99999999));
 	platform::osLineEdit(dtf2on);
-	dtf2->addRow(tr("ONID"), dtf2on);
-	dtf0->addItem(new QSpacerItem(0, 0));
+	QVBoxLayout* dtf1v4 = new QVBoxLayout;
+	dtf1v4->setSpacing(5);
+	dtf1v4->setAlignment(Qt::AlignTop);
+	QLabel* dtf1l4 = new QLabel(tr("ONID"));
+	dtf1v4->addWidget(dtf1l4);
+	dtf1v4->addWidget(dtf2on);
+	dth1->addLayout(dtf1v4);
 
-	dth0->addItem(dtf0);
-	dth0->addItem(dtf1);
-	dth0->addItem(dtf2);
+	QHBoxLayout* dth2 = new QHBoxLayout;
+	dth2->setSpacing(15);
 
-	dtl0->setLayout(dth0);
+	QHBoxLayout* dtb30 = new QHBoxLayout;
+	dtb30->setSpacing(10);
+	QVBoxLayout* dtf2v0 = new QVBoxLayout;
+	dtf2v0->setSpacing(5);
+	dtf2v0->setAlignment(Qt::AlignTop);
+	QLabel* dtf2l0 = new QLabel(tr("slot x7"));
+	dtf2v0->addWidget(dtf2l0);
+	dtf2v0->addLayout(dtb30);
+	dth2->addLayout(dtf2v0);
+	QLineEdit* dtf2x7 = new QLineEdit;
+	dtf2x7->setProperty("field", "x7");
+	fields.emplace_back(dtf2x7);
+	dtf2x7->setMaximumWidth(60);
+	dtf2x7->setValidator(new QIntValidator(0, 99999999));
+	platform::osLineEdit(dtf2x7);
+	QLabel* dtu30 = new QLabel(QString("<small>%1</small>").arg(tr("[Data PID, Parent SID]")));
+	dtb30->addWidget(dtf2x7);
+	dtb30->addWidget(dtu30);
+
+	QHBoxLayout* dtb31 = new QHBoxLayout;
+	dtb31->setSpacing(10);
+	QVBoxLayout* dtf2v1 = new QVBoxLayout;
+	dtf2v1->setSpacing(5);
+	dtf2v1->setAlignment(Qt::AlignTop);
+	QLabel* dtf2l1 = new QLabel(tr("slot x8"));
+	dtf2v1->addWidget(dtf2l1);
+	dtf2v1->addLayout(dtb31);
+	dth2->addLayout(dtf2v1);
+	QLineEdit* dtf2x8 = new QLineEdit;
+	dtf2x8->setProperty("field", "x8");
+	fields.emplace_back(dtf2x8);
+	dtf2x8->setMaximumWidth(60);
+	dtf2x8->setValidator(new QIntValidator(0, 99999999));
+	platform::osLineEdit(dtf2x8);
+	QLabel* dtu31 = new QLabel(QString("<small>%1</small>").arg(tr("[DAB SID, Parent TSID]")));
+	dtb31->addWidget(dtf2x8);
+	dtb31->addWidget(dtu31);
+
+	QHBoxLayout* dtb32 = new QHBoxLayout;
+	dtb32->setSpacing(10);
+	QVBoxLayout* dtf2v2 = new QVBoxLayout;
+	dtf2v2->setSpacing(5);
+	dtf2v2->setAlignment(Qt::AlignTop);
+	QLabel* dtf2l2 = new QLabel(tr("slot x9"));
+	dtf2v2->addWidget(dtf2l2);
+	dtf2v2->addLayout(dtb32);
+	dth2->addLayout(dtf2v2);
+	QLineEdit* dtf2x9 = new QLineEdit;
+	dtf2x9->setProperty("field", "x9");
+	fields.emplace_back(dtf2x9);
+	dtf2x9->setMaximumWidth(60);
+	dtf2x9->setValidator(new QIntValidator(0, 99999999));
+	platform::osLineEdit(dtf2x9);
+	QLabel* dtu32 = new QLabel(QString("<small>%1</small>").arg(tr("[Ensemble ID]")));
+	dtb32->addWidget(dtf2x9);
+	dtb32->addWidget(dtu32);
+
+	dth2->addStretch(1);
+
+	dtf0->addItem(dth0);
+	dtf0->addItem(dth1);
+	dtf0->addItem(dth2);
+
+	dtl0->setLayout(dtf0);
 	dtform->addWidget(dtl0, 0, 0);
 }
 
@@ -536,6 +636,12 @@ void editFavourite::store()
 			chref.ref.dvbns = val.empty() ? 0 : std::stoi(val);
 		else if (key == "onid")
 			chref.ref.onid = val.empty() ? 0 : std::stoi(val);
+		else if (key == "x7")
+			chref.x7 = val.empty() ? 0 : std::stoi(val);
+		else if (key == "x8")
+			chref.x8 = val.empty() ? 0 : std::stoi(val);
+		else if (key == "x9")
+			chref.x9 = val.empty() ? 0 : std::stoi(val);
 		else if (key == "url")
 			chref.url = val;
 		else if (key == "value")
@@ -619,6 +725,12 @@ void editFavourite::retrieve(string chid)
 			val = to_string(chref.ref.dvbns);
 		else if (key == "onid")
 			val = to_string(chref.ref.onid);
+		else if (key == "x7")
+			val = to_string(chref.x7);
+		else if (key == "x8")
+			val = to_string(chref.x8);
+		else if (key == "x9")
+			val = to_string(chref.x9);
 		else if (key == "url")
 			val = chref.url;
 		else if (key == "value")

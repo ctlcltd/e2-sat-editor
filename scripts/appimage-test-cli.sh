@@ -2,8 +2,8 @@
 # Testing appimage e2se-cli
 # 
 
-## Ubuntu 24.04.4 LTS
-## https://releases.ubuntu.com/noble/ubuntu-24.04.4-live-server-amd64.iso
+## Ubuntu 24.04.5 LTS
+## https://releases.ubuntu.com/noble/ubuntu-24.04.5-live-server-amd64.iso
 ## 
 ##
 

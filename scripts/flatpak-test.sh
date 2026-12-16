@@ -22,8 +22,8 @@
 mkdir src/build
 cat dist/linux/io.github.ctlcltd.e2se.yaml
 
-flatpak-builder src/build dist/linux/io.github.ctlcltd.e2se.yaml --force-clean
-flatpak-builder src/build dist/linux/io.github.ctlcltd.e2se.yaml --force-clean --user --install
+flatpak-builder src/build dist/linux/flatpak.yaml --force-clean
+flatpak-builder src/build dist/linux/flatpak.yaml --force-clean --user --install
 
 # flatpak run io.github.ctlcltd.e2se --debug
 

@@ -45,7 +45,7 @@ class theme
 		static void checkStyleOverride(int argc, char* argv[]);
 		// initialize style
 		static void initStyle();
-		// preference/theme setting { empty, "light", "dark" }
+		// preference/theme setting { empty, "light", "dark", "fusion-light", "fusion-dark", "fusion-darker" }
 		static QString preference();
 		// absolute lightness { false: light, true: dark }
 		static bool absLuma();
@@ -59,9 +59,11 @@ class theme
 		static bool isLightMode();
 		// prefixed QIcon { white: dark, black: light }
 		static QIcon icon(QString icon, ICON_STYLE style = icon_default);
-		// default fontFamily
+		// default QStyle style
+		static QString styleName();
+		// default QFont fontFamily
 		static QString fontFamily();
-		// default fontSize
+		// default QFont fontSize
 		static int fontSize();
 		// calculating fontSize increment
 		static int calcFontSize(int size);
@@ -77,10 +79,20 @@ class theme
 		QIcon dynamicIcon(QString icon, QObject* object, ICON_STYLE style = icon_default);
 		// theme changed
 		void changed();
-		// style Fusion modified variant light
+		// style system variant light
 		static void styleLight();
-		// style Fusion modified variant dark
+		// style system variant dark
 		static void styleDark();
+		// style vanilla Fusion variant light
+		static void styleVanillaLight();
+		// style vanilla Fusion variant dark
+		static void styleVanillaDark();
+		// style vanilla Fusion variant darker
+		static void styleVanillaDarker();
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_UNIX)
+		static void styleUxLightBase();
+#endif
 
 #ifdef Q_OS_WIN
 		static bool isFluentWin();

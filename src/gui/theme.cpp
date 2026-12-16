@@ -18,6 +18,7 @@
 #include <QSettings>
 #include <QStyle>
 #include <QStyleFactory>
+#include <QStyleHints>
 #include <QSettings>
 #include <QPalette>
 #include <QBitmap>
@@ -75,6 +76,16 @@ void theme::initStyle()
 		styleLight();
 	else if (style == "dark")
 		styleDark();
+	else if (style == "vanilla-light")
+		styleVanillaLight();
+	else if (style == "vanilla-dark")
+		styleVanillaDark();
+	else if (style == "vanilla-darker")
+		styleVanillaDarker();
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_UNIX)
+	styleUxLightBase();
+#endif
 }
 
 QString theme::preference()
@@ -90,7 +101,9 @@ bool theme::absLuma()
 
 bool theme::isDefault()
 {
-	return theme::preference().isEmpty();
+	QString style = theme::preference();
+
+	return style.isEmpty() || ! style.contains("vanilla-");
 }
 
 bool theme::isOverridden()
@@ -128,6 +141,15 @@ QIcon theme::icon(QString icon, ICON_STYLE style)
 	ico.setMask(mask);
 
 	return ico;
+}
+
+QString theme::styleName()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 1, 0)
+	return QApplication::style()->name();
+#else
+	return QApplication::style()->objectName();
+#endif
 }
 
 QString theme::fontFamily()
@@ -214,11 +236,48 @@ void theme::changed()
 	}
 }
 
-// custom Fusion light
+//TODO TEST
+// style system light
 void theme::styleLight()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Light);
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_UNIX)
+	if (! theme::isLightMode() && theme::styleName().compare("fusion", Qt::CaseInsensitive) == 0)
+		theme::styleVanillaLight();
+#endif
+
+#else
+	theme::styleVanillaLight();
+#endif
+}
+
+//TODO TEST
+// style system dark
+void theme::styleDark()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_UNIX)
+	if (! theme::isDarkMode() && theme::styleName().compare("fusion", Qt::CaseInsensitive) == 0)
+		theme::styleVanillaDark();
+#endif
+#else
+	theme::styleVanillaDark();
+#endif
+}
+
+// style vanilla Fusion light
+void theme::styleVanillaLight()
 {
 	QStyle* style = QStyleFactory::create("fusion");
 	QApplication::setStyle(style);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Light);
+#endif
+
 	QPalette palette = style->standardPalette();
 
 	palette.setColor(QPalette::WindowText, Qt::black);
@@ -240,10 +299,9 @@ void theme::styleLight()
 	palette.setColor(QPalette::NoRole, Qt::black);
 	palette.setColor(QPalette::ToolTipBase, Qt::white);
 	palette.setColor(QPalette::ToolTipText, Qt::black);
-
-	QColor placeholder = Qt::white;
-	placeholder.setAlpha(128);
-	palette.setColor(QPalette::PlaceholderText, placeholder);
+    palette.setColor(QPalette::Link, QColor(48, 140, 198));
+    palette.setColor(QPalette::LinkVisited, QColor(48, 140, 198));
+	palette.setColor(QPalette::PlaceholderText, QColor(255, 255, 255, 128));
 
 	palette.setColor(QPalette::Disabled, QPalette::WindowText, QColor(190, 190, 190));
 	palette.setBrush(QPalette::Disabled, QPalette::Dark, QColor(209, 209, 209).darker(110));
@@ -254,15 +312,77 @@ void theme::styleLight()
 	palette.setBrush(QPalette::Disabled, QPalette::Highlight, QColor(145, 145, 145));
 	palette.setColor(QPalette::Disabled, QPalette::HighlightedText, QColor(190, 190, 190));
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    palette.setColor(QPalette::Accent, QColor(48, 140, 198));
+    palette.setColor(QPalette::Disabled, QPalette::Accent, QColor(190, 190, 190));
+#endif
+
 	QApplication::setPalette(palette);
 }
 
-// custom Fusion darker
-void theme::styleDark()
+// style vanilla Fusion dark
+void theme::styleVanillaDark()
 {
 	QStyle* style = QStyleFactory::create("fusion");
 	QApplication::setStyle(style);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+#endif
+
 	QPalette palette = style->standardPalette();
+
+    palette.setColor(QPalette::WindowText, QColor(240, 240, 240));
+	palette.setColor(QPalette::Button, QColor(50, 50, 50));
+    palette.setColor(QPalette::Light, QColor(75, 75, 75));
+    palette.setColor(QPalette::Midlight, QColor(42, 42, 42));
+    palette.setColor(QPalette::Dark, QColor(33, 33, 33));
+    palette.setColor(QPalette::Mid, QColor(38, 38, 38));
+    palette.setColor(QPalette::Text, QColor(240, 240, 240));
+    palette.setColor(QPalette::BrightText, QColor(75, 75, 75));
+    palette.setColor(QPalette::ButtonText, QColor(240, 240, 240));
+	palette.setColor(QPalette::Base, QColor(36, 36, 36));
+	palette.setColor(QPalette::Window, QColor(50, 50, 50));
+    palette.setColor(QPalette::Shadow, QColor(25, 25, 25));
+	palette.setColor(QPalette::Active, QPalette::Highlight, QColor(48, 140, 198));
+	palette.setColor(QPalette::Inactive, QPalette::Highlight, QColor(48, 140, 198));
+    palette.setColor(QPalette::HighlightedText, QColor(240, 240, 240));
+    palette.setColor(QPalette::AlternateBase, QColor(43, 43, 43));
+	palette.setColor(QPalette::NoRole, Qt::black);
+    palette.setColor(QPalette::ToolTipBase, QColor(255, 255, 220));
+    palette.setColor(QPalette::ToolTipText, Qt::black);
+    palette.setColor(QPalette::Link, QColor(48, 140, 198));
+    palette.setColor(QPalette::LinkVisited, QColor(48, 140, 198));
+    palette.setColor(QPalette::PlaceholderText, QColor(240, 240, 240, 128));
+
+	palette.setColor(QPalette::Disabled, QPalette::WindowText, QColor(130, 130, 130));
+	palette.setColor(QPalette::Disabled, QPalette::Dark, QColor(190, 190, 190));
+	palette.setColor(QPalette::Disabled, QPalette::Text, QColor(130, 130, 130));
+	palette.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(130, 130, 130));
+    palette.setColor(QPalette::Disabled, QPalette::Base, QColor(50, 50, 50));
+    palette.setColor(QPalette::Disabled, QPalette::Shadow, QColor(37, 37, 37));
+    palette.setColor(QPalette::Disabled, QPalette::Highlight, QColor(145, 145, 145));
+	palette.setColor(QPalette::Disabled, QPalette::HighlightedText, QColor(145, 145, 145));
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    palette.setColor(QPalette::Accent, QColor(48, 140, 198));
+    palette.setColor(QPalette::Disabled, QPalette::Accent, QColor(145, 145, 145));
+#endif
+
+	QApplication::setPalette(palette);
+}
+
+// style vanilla Fusion darker
+void theme::styleVanillaDarker()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+	QStyle* style = QStyleFactory::create("fusion");
+	QApplication::setStyle(style);
+	QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+#else
+	theme::styleVanillaDark();
+#endif
+
+	QPalette palette = QGuiApplication::palette();
 
 	palette.setColor(QPalette::WindowText, Qt::white);
 	palette.setColor(QPalette::Button, QColor(74, 73, 71).darker(175));
@@ -283,10 +403,9 @@ void theme::styleDark()
 	palette.setColor(QPalette::NoRole, Qt::black);
 	palette.setColor(QPalette::ToolTipBase, QColor(63, 63, 54));
 	palette.setColor(QPalette::ToolTipText, Qt::white);
-
-	QColor placeholder = Qt::white;
-	placeholder.setAlpha(128);
-	palette.setColor(QPalette::PlaceholderText, placeholder);
+    palette.setColor(QPalette::Link, QColor(48, 140, 198));
+    palette.setColor(QPalette::LinkVisited, QColor(48, 140, 198));
+	palette.setColor(QPalette::PlaceholderText, QColor(255, 255, 255, 128));
 
 	palette.setColor(QPalette::Disabled, QPalette::WindowText, QColor(128, 128, 128));
 	palette.setBrush(QPalette::Disabled, QPalette::Dark, QColor(209, 209, 209).darker(110));
@@ -297,8 +416,29 @@ void theme::styleDark()
 	palette.setBrush(QPalette::Disabled, QPalette::Highlight, QColor(145, 145, 145));
 	palette.setColor(QPalette::Disabled, QPalette::HighlightedText, QColor(128, 128, 128));
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    palette.setColor(QPalette::Accent, QColor(18, 96, 138));
+    palette.setColor(QPalette::Disabled, QPalette::Accent, QColor(128, 128, 128));
+#endif
+
 	QApplication::setPalette(palette);
 }
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_UNIX)
+void theme::styleUxLightBase()
+{
+	if (theme::isDefault() && theme::isLightMode())
+	{
+		QColor bgcolor = QPalette().color(QPalette::Window);
+		if (bgcolor.toHsl().lightness() >= 250)
+		{
+			QPalette palette = QApplication::style()->standardPalette();
+			palette.setColor(QPalette::Window, QColor(239, 239, 239));
+			QApplication::setPalette(palette);
+		}
+	}
+}
+#endif
 
 #ifdef Q_OS_WIN
 

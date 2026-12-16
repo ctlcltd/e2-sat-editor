@@ -1459,6 +1459,9 @@ void piconsView::update()
 
 		populate();
 
+		updateFlags();
+		updateStatusBar();
+
 		this->state.tab_pending = false;
 	}
 }

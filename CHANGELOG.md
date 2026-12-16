@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 **Release Date**: *not released*  
 **Full Changelog**: [v2.0.0...HEAD](https://github.com/ctlcltd/e2-sat-editor/compare/v2.0.0...HEAD)
 
+- Added DAB stream support
+- Edit Favorite panel revised
+- Theme improvements
 - Bugfix
 
 

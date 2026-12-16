@@ -596,6 +596,9 @@ void settings::preferencesLayout()
 	dtf2td->addItem(tr("Default (system theme)"), "");
 	dtf2td->addItem(tr("Dark"), "dark");
 	dtf2td->addItem(tr("Light"), "light");
+	dtf2td->addItem(tr("vanilla Darker"), "vanilla-darker");
+	dtf2td->addItem(tr("vanilla Dark"), "vanilla-dark");
+	dtf2td->addItem(tr("vanilla Light"), "vanilla-light");
 	platform::osComboBox(dtf2td);
 	dtf2->addRow(dtf2td);
 

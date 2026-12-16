@@ -1,8 +1,15 @@
 .DS_Store
 .project
+.flatpak-builder
 vendor/curl
 workflow
 workspace/.pythonenv
+src/.qtc_clangd
+src/.qtcreator
+src/_platformthemes
+src/platformthemes
+src/_styles
+src/styles
 src/build
 src/Debug
 src/Release
@@ -20,6 +27,7 @@ moc_*.cpp
 qrc_resources*.cpp
 .xcode
 .qmake.stash
+src/e2-sat-editor
 *.app
 *.xcodeproj
 *.plist

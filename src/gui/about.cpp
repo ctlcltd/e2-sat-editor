@@ -90,10 +90,10 @@ void about::layout()
 	//: HTML formattation: text%1text%2text%3 treat them as spaces
 	alise->setText(tr("This software is distributed under the terms of the %1.%2The source code of this software is available here:%3").arg(QString("<a href=\"%1\">%2</a>").arg("https://www.gnu.org/licenses/gpl-3.0.html").arg(tr("GNU GPLv3 License"))).arg("<br>").arg("<br>%1").arg(QString("<a href=\"%1\">%1</a>").arg("https://github.com/ctlcltd/e2-sat-editor")));
 	alise->setOpenExternalLinks(true);
-	alise->setStyleSheet("margin: 10px 0 5px 0; font-size: 10px");
+	alise->setStyleSheet("margin: 10px 0 5px 0; font-size: 13px");
 
 	QLabel* anote = new QLabel;
-	anote->setStyleSheet("font-size: 8px");
+	anote->setStyleSheet("font-size: 10px");
 	anote->setText(tr("THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, \n\
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF \n\
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND \n\

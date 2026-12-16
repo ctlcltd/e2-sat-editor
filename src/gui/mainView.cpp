@@ -368,8 +368,6 @@ void mainView::layout()
 	this->action.tree_newbq->setWhatsThis(tr("New Bouquet", "toolbar"));
 	this->action.tree_newbq->setToolTip(tr("New Bouquet", "toolbar"));
 
-	this->action.tree_search->setDisabled(true);
-
 	this->action.list_addch = toolBarAction(list_ats, tr("Channel", "toolbar"), theme->dynamicIcon("add"), [=]() { this->addChannel(); });
 	this->action.list_addfh = toolBarAction(list_ats, tr("Stream", "toolbar"), theme->dynamicIcon("add"), [=]() { this->addFavourite(); });
 	this->action.list_addmk = toolBarAction(list_ats, tr("Marker", "toolbar"), theme->dynamicIcon("add"), [=]() { this->addMarker(); });
@@ -401,6 +399,8 @@ void mainView::layout()
 	this->action.list_dnd->actions().first()->setDisabled(true);
 	this->action.list_search->setDisabled(true);
 	this->action.list_search->actions().first()->setDisabled(true);
+	this->action.tree_search->setDisabled(true);
+	this->action.tree_search->actions().first()->setDisabled(true);
 
 	this->tree_evth = new TreeEventHandler;
 	this->list_evth = new TreeDragDropEventHandler;

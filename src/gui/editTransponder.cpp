@@ -128,7 +128,7 @@ void editTransponder::layout(QWidget* cwid)
 	dtb01->addWidget(new QLabel("[TSID]"));
 
 	QWidget* dtw10 = new QWidget;
-	dtw10->setMinimumHeight(50);
+	dtw10->setMinimumHeight(37);
 	QHBoxLayout* dtb10 = new QHBoxLayout(dtw10);
 	dtb10->setContentsMargins(0, 0, 0, 0);
 	dtf0->addRow(tr("DVBNS"), dtw10);

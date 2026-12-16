@@ -1,0 +1,26 @@
+app-id: io.github.ctlcltd.e2se
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: e2-sat-editor
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=cups
+  - --filesystem=host
+rename-desktop-file: e2-sat-editor.desktop
+rename-icon: e2-sat-editor
+modules:
+  - name: e2-sat-editor
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DRELEASE_MEDIUM=flathub
+      - -DWITHOUT_CLI=ON
+      - -DSANDBOXED=ON
+    subdir: src
+    sources:
+      - type: dir
+        path: ../../
